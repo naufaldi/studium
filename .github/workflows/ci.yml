@@ -100,8 +100,6 @@ jobs:
           if (-not ($search -match 'Memory safety in systems research')) { throw 'search did not return the extracted PDF text' }
 
       - name: Installed GUI opens the library and a PDF
-        id: gui
-        continue-on-error: true
         shell: pwsh
         run: |
           Remove-Item Env:STUDIUM_PDFIUM_LIBRARY -ErrorAction SilentlyContinue
@@ -119,8 +117,12 @@ jobs:
           $db = "$home_dir\.local\share\studium\studium.db"
           "HOME=$env:HOME app database: $db"
           & "$env:STUDIUM_HOME\studium.exe" --db $db import "$env:GITHUB_WORKSPACE\crates\studium-pdf\tests\fixtures\text.pdf"
-          $app = Start-Process "$env:STUDIUM_HOME\studium-app.exe" -WorkingDirectory $env:STUDIUM_HOME -PassThru
+          $shortcut = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Studium\Studium.lnk"
+          if (-not (Test-Path $shortcut)) { throw "installer did not create the Start menu shortcut" }
+          Start-Process $shortcut
           Start-Sleep -Seconds 20
+          $app = Get-Process studium-app -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $app) { throw 'studium-app is not running after launching the Start menu shortcut' }
           if ($app.HasExited) { throw "studium-app exited with code $($app.ExitCode)" }
           [Microsoft.VisualBasic.Interaction]::AppActivate($app.Id)
           Start-Sleep -Seconds 2
