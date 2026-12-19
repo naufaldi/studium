@@ -96,7 +96,7 @@ Requirements: a Rust stable toolchain, a C linker, and the pinned PDFium build f
 
 ## Supported platforms
 
-- **Linux x86_64**: developed and tested here. This is the only platform with continuous verification.
+- **Linux x86_64**: developed and tested here; CI runs the full workspace tests and the parity harness.
 - **Windows x64**: CI builds the release binaries with MSVC, packages them with the pinned PDFium DLL (`scripts/fetch-pdfium-windows.sh`) into `Studium-Setup.exe`, installs it, and imports and searches a PDF with the installed CLI. The parity harness runs on Linux only.
 - **macOS**: the engine and the Rune shell are portable, but there is no PDFium bootstrap or CI for it. Treat it as unsupported.
 
