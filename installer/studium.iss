@@ -19,7 +19,6 @@ DefaultDirName={localappdata}\Programs\Studium
 DefaultGroupName=Studium
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 LicenseFile={#RepoRoot}\LICENSE

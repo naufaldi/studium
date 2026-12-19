@@ -150,8 +150,8 @@ jobs:
             if (Test-Path "$env:STUDIUM_HOME\$file") { throw "uninstaller left $file behind" }
           }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: Studium-Setup
           path: target/installer/Studium-Setup.exe
+          archive: false
           if-no-files-found: error

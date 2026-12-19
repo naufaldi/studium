@@ -60,7 +60,7 @@ A native, local-first research workspace. Collect papers, read them in a fast as
 
 Every push to `main` builds `Studium-Setup.exe` on Windows CI. It installs the desktop app (`studium-app.exe`), the CLI (`studium.exe`), the pinned PDFium library, and the licenses into `%LOCALAPPDATA%\Programs\Studium` for the current user, without administrator rights.
 
-1. Open the repository's **Actions** tab, pick the latest successful **ci** run on `main`, and download the `Studium-Setup` artifact. GitHub wraps artifacts in a zip; open it and take `Studium-Setup.exe`.
+1. Open the repository's **Actions** tab, pick the latest successful **ci** run on `main`, and download the `Studium-Setup.exe` artifact. It downloads as the installer itself, not a zip.
 2. Run `Studium-Setup.exe`. The installer is not code-signed yet, so Windows SmartScreen shows "Windows protected your PC": choose **More info**, then **Run anyway**.
 3. Finish the wizard and start Studium from the Start menu. Nothing else needs to be downloaded or extracted.
 
