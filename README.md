@@ -56,7 +56,21 @@ A native, local-first research workspace. Collect papers, read them in a fast as
 
 ## Installation
 
-There are no binary releases yet. Build from source:
+### Windows installer
+
+Every push to `main` builds `Studium-Setup.exe` on Windows CI. It installs the desktop app (`studium-app.exe`), the CLI (`studium.exe`), the pinned PDFium library, and the licenses into `%LOCALAPPDATA%\Programs\Studium` for the current user, without administrator rights.
+
+1. Open the repository's **Actions** tab, pick the latest successful **ci** run on `main`, and download the `Studium-Setup` artifact. GitHub wraps artifacts in a zip; open it and take `Studium-Setup.exe`.
+2. Run `Studium-Setup.exe`. The installer is not code-signed yet, so Windows SmartScreen shows "Windows protected your PC": choose **More info**, then **Run anyway**.
+3. Finish the wizard and start Studium from the Start menu. Nothing else needs to be downloaded or extracted.
+
+The CLI lives next to the app, for example `"%LOCALAPPDATA%\Programs\Studium\studium.exe" --help`. Uninstall from **Settings > Apps** or the **Uninstall Studium** Start menu entry.
+
+Windows x64 only; ARM64 is not built.
+
+### From source
+
+Build from source on Linux:
 
 ```sh
 git clone https://github.com/definitelynotguru/studium.git
@@ -83,7 +97,8 @@ Requirements: a Rust stable toolchain, a C linker, and the pinned PDFium build f
 ## Supported platforms
 
 - **Linux x86_64**: developed and tested here. This is the only platform with continuous verification.
-- **macOS and Windows**: the engine and the Rune shell are portable, but the PDFium bootstrap script is Linux-only today and neither platform is tested. Treat both as unsupported until the bootstrap and CI cover them.
+- **Windows x64**: CI builds the release binaries with MSVC, packages them with the pinned PDFium DLL (`scripts/fetch-pdfium-windows.sh`) into `Studium-Setup.exe`, installs it, and imports and searches a PDF with the installed CLI. The parity harness runs on Linux only.
+- **macOS**: the engine and the Rune shell are portable, but there is no PDFium bootstrap or CI for it. Treat it as unsupported.
 
 ## Migration and interoperability
 
